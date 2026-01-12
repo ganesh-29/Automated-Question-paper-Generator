@@ -1,0 +1,138 @@
+HDFS is an Open source component of the Apache Software Foundation
+HDFS is composed of master-slave architecture, which includes the following
+elements:
+NameNode :
+All the blocks on DataNodes are handled by NameNode, which is known as
+the master node. It performs the following functions:
+Monitor and control all the DataNodes instances.
+Permits the user to access a file.
+Stores all of the block records on a DataNode instance.
+EditLogs are committed to disk after every write operation to Name Node’s
+data storage. The data is then replicated to all the other data nodes, including
+Data Node and Backup Data Node. In the event of a system failure, EditLogs
+can be manually recovered by Data Node.
+All of the DataNodes’ blocks must be alive in order for all of the blocks to be
+removed from the data nodes.
+Therefore, every UpdateNode in a cluster is aware of every DataNode in the
+cluster, but only one of them is actively managing communication with all the
+DataNodes. Since every DataNode runs their own software, they are
+completely independent. Therefore, if a DataNode fails, the DataNode will be
+replaced by another DataNode. This means that the failure of a DataNode will
+not impact the rest of the cluster, since all the DataNodes are aware of every
+DataNode in the cluster.
+There are two kinds of files in NameNode: FsImage files and EditLogs files:
+FsImage: It contains all the details about a filesystem, including all the
+directories and files, in a hierarchical format. It is also called a file image
+because it resembles a photograph.
+EditLogs: The EditLogs file keeps track of what modifications have been
+made to the files of the filesystem.
+
+Secondary NameNode :
+When NameNode runs out of disk space, a secondary NameNode is activated
+to perform a checkpoint. The secondary NameNode performs the following
+duties.
+It stores all the transaction log data (from all the source databases) into one
+location so that when you want to replay it, it is at one single location. Once
+the data is stored, it is replicated across all the servers, either directly or via a
+distributed file system.
+The information stored in the filesystem is replicated across all the cluster
+nodes and stored in all the data nodes. Data nodes store the data. The cluster
+nodes store the information about the cluster nodes. This information is called
+metadata. When a data node reads data from the cluster, it uses the metadata
+to determine where to send the data and what type of data it is. This metadata
+is also written to a hard drive. The cluster nodes will write this information if
+the cluster is restarted. The cluster will read this information and use it to
+determine where to send the data and what type of data it is.
+
+Data Node :
+Every slave machine that contains data organises a DataNode.
+Data Nodes store every data.
+It handles all of the requested operations on files, such as reading file content
+and creating new data, as described above.
+Checkpoint Node :
+It establishes checkpoints at specified intervals to generate checkpoint nodes
+in FsImage and EditLogs from NameNode and joins them to produce a new
+image.
+
+Backup Node
+Backup nodes are used to provide high availability of the data. In case one of
+the active Name Node or Data Nodes goes down, the backup node can be
+promoted to active and the active node switched over to the backup node.
+Backup nodes are not used to recover from a failure of the active NameNode
+or Data Nodes. Instead, you use a replica set of the data for that purpose. 
+
+Blocks :
+This default size can be changed to any value between 32 and 128
+megabytes, depending on the performance required. Data is written to the
+DataNodes every time a user makes a change, and new data is appended to
+the end of the DataNode. DataNodes are replicated to ensure data
+consistency and fault tolerance. If a Node fails, the system automatically
+recovers the data from a backup and replicates it across the remaining healthy
+Nodes. DataNodes do not store the data directly on the hard drives, instead
+using the HDFS file system. This architecture allows HDFS to scale
+horizontally as the number of users and data types increase. When the file
+size gets bigger, the block size gets bigger as well. When the file size
+becomes bigger than the block size, the larger data is placed in the next block.
+For example, if the data is 135 MB and the block size is 128 MB, two blocks
+will be created. The first block will be 128 MB, while the second block will be
+135 MB. When the file size gets bigger than that, the larger data will be placed
+in the next block.
+
+HDFS can be configured to create multiple replicas for a particular file. If any
+one replica fails, the user can still access the data from other replicas. HDFS
+provides the option to configure automatic failover in case of a failure. So, in
+case of any hardware failure or an error, the user can get his data from
+another node where the data has been replicated. HDFS provides the facility
+to perform software failover. This is similar to automatic failover; however, it is
+performed at the data provider level. So, in case of any hardware failure or an
+error, the user can get his data from another node where the data has been
+replicated.
+Horizontal scalability means that the data stored on multiple nodes can be
+stored in a single file system. Vertical scalability means that data can be
+stored on multiple nodes. Data can be replicated to ensure data integrity.
+Replication occurs through the use of replication factors rather than the data
+itself. HDFS can store up to 5PB of data in a single cluster and handles the
+load by automatically choosing the best data node to store data on. Data can
+be read/updated quickly as it is stored on multiple nodes. Data stored on
+multiple nodes through replication increases the reliability of data.
+
+Data is stored on HDFS, not on the local filesystem of your computer. In the
+event of a failure, the data is stored on a separate server, and can be
+accessed by the application running on your local computer. Data is replicated
+on multiple servers to ensure that even in the event of a server failure, your
+data is still accessible. Data can be accessed via a client tool such as the
+Java client, the Python client, or the CLI. Access to data is accessible via a
+wide variety of client tools. This makes it possible to access data from a wide
+variety of programming languages.
+Replication Management in HDFS Architecture
+HDFS is able to survive computer crashes and recover from data corruption.
+HDFS operates on the principle of duplicates, so in the event of failure, it can
+continue operating as long as there are replicas available. When working on
+the principle of replicas, data is duplicated and stored on different machines in
+the DHFS cluster. A replica of every block is stored on at least three
+DataNodes. HDFS uses a technique referred to as nameNode maintenance to
+maintain copies on multiple DataNodes. The nameNode keeps track of how
+many blocks have been under- or over-replicated, and subsequently adds or
+deletes copies accordingly.
+Write Operation
+The process continues until all DataNodes have received the data. After
+DataNodes receive a copy of the file, they send back the location of the last
+block they received. This enables the NameNode to reconstruct the file. After
+receiving the last block, the DataNodes notify the NameNode that the job is
+complete. The NameNode then replies with a complete file that can be used
+by the application. When a file is split into segments, it must be reassembled
+to return the file data to the application. Splitting a file into segments is a
+method that enables the NameNode to optimize its storage capacity. Splitting
+a file into segments also improves fault tolerance and availability. When the
+client receives a split file, the process is similar to that of a single file. The
+client divides the file into segments, which are then sent to the DataNode.
+DataNode 1 receives the segment A and passes it to DataNode 2 and so on.
+Read Operation
+The client then sends the file to the Replicator. The Replicator does not have a
+copy of the file and must read the data from another location. In the
+background, data is then sent to the DataNode. The DataNode only has
+metadata and must contact the other data nodes to receive the actual data.
+The data is then sent to the Replicator. The Replicator again does not have a
+copy of the file and must read the data from another location. Data is then
+sent to the Reducer. The Reducer does have a copy of the data, but a
+compressed version.

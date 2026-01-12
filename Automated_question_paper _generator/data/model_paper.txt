@@ -1,0 +1,58 @@
+import { Button } from "@/components/ui/button";
+
+export default function BluestockLandingPage() {
+  return (
+    <div className="min-h-screen bg-white font-sans">
+      {/* Navbar */}
+      <nav className="flex justify-between items-center px-10 py-5 shadow-md">
+        <div className="text-2xl font-bold">BLUESTOCK</div>
+        <div className="hidden md:flex space-x-6">
+          <a href="#" className="text-gray-600 hover:text-black">Products</a>
+          <a href="#" className="text-gray-600 hover:text-black">Community</a>
+          <a href="#" className="text-gray-600 hover:text-black">Media</a>
+          <a href="#" className="text-gray-600 hover:text-black">Support</a>
+          <a href="#" className="text-blue-600 font-semibold">Live News</a>
+        </div>
+        <div>
+          <Button className="bg-blue-600 text-white px-4 py-2 rounded-md">Sign Up Now</Button>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="flex flex-col md:flex-row items-center px-10 py-16">
+        <div className="w-full md:w-1/2 space-y-5">
+          <span className="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm">NEW App 2.0</span>
+          <h1 className="text-4xl font-bold">Free & Open Stock Market Analytics For GenZ</h1>
+          <p className="text-gray-500">
+            Thousands of traders and investors in India use our stable and reliable mobile app regularly.
+          </p>
+          <div className="flex space-x-2 border p-2 rounded-md shadow-sm">
+            <span className="text-gray-500">+91</span>
+            <input type="text" placeholder="Enter mobile number" className="flex-grow outline-none" />
+            <Button className="bg-blue-600 text-white">&rarr;</Button>
+          </div>
+        </div>
+        <div className="w-full md:w-1/2 bg-gray-100 h-64 rounded-lg"></div>
+      </section>
+
+      {/* Features Section */}
+      <section className="px-10 py-16 text-center">
+        <p className="text-gray-500">Built for a growing India.</p>
+        <h2 className="text-3xl font-bold">
+          <span className="text-purple-600">It’s easy</span>, It’s powerful, <span className="text-purple-600">It’s beautiful</span>
+        </h2>
+        <p className="text-gray-500 mt-4">
+          Beautiful UI for the modern trader, with access on all platforms, to trade <strong>on the go</strong>
+        </p>
+      </section>
+
+      {/* Highlights Section */}
+      <section className="px-10 py-16 text-center">
+        <h3 className="text-2xl font-bold">Bluestock Highlights</h3>
+        <p className="text-gray-500 mt-2">
+          Simplified enough for beginners, detailed enough for experts. Track upcoming IPOs, leverage advanced tools to make the best decisions.
+        </p>
+      </section>
+    </div>
+  );
+}
